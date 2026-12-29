@@ -1,7 +1,7 @@
 .app-container {
-  max-width: 720px;
+  max-width: 840px;
   margin: 0 auto;
-  padding: 2rem 1rem 3rem;
+  padding: 2rem 1.25rem 3rem;
 }
 
 .card {
@@ -34,7 +34,7 @@
 
 .stats-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.75rem;
 }
 
@@ -42,6 +42,7 @@
   background: rgba(255, 255, 255, 0.14);
   padding: 0.85rem;
   border-radius: 10px;
+  min-width: 0;
 }
 
 .stat-label {
@@ -53,6 +54,7 @@
 .stat-value {
   font-size: 1.15rem;
   font-weight: 700;
+  overflow-wrap: anywhere;
 }
 
 .pemenang-banner {
@@ -62,6 +64,7 @@
   padding: 0.75rem 1rem;
   border-radius: 10px;
   font-weight: 600;
+  overflow-wrap: anywhere;
 }
 
 /* Form Tambah Peserta */
@@ -78,10 +81,13 @@
 
 .input-nama {
   flex: 1;
+  min-width: 0;
+  width: 100%;
+  min-height: 44px;
   padding: 0.65rem 0.85rem;
   border: 1px solid #d1d5db;
   border-radius: 8px;
-  font-size: 0.95rem;
+  font-size: 1rem;
 }
 
 .input-nama:focus {
@@ -96,7 +102,7 @@
   margin-top: 0.5rem;
 }
 
-/* Tombol Aksi */
+/* Tombol Aksi (target sentuh >= 44px) */
 .aksi-section {
   display: flex;
   flex-direction: column;
@@ -110,12 +116,18 @@
 }
 
 .btn {
-  padding: 0.6rem 1rem;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.65rem 1rem;
   border-radius: 8px;
   border: none;
   font-size: 0.9rem;
   font-weight: 600;
   cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
   transition: opacity 0.15s ease;
 }
 
@@ -167,10 +179,16 @@
   border-radius: 10px;
 }
 
+.item-info {
+  min-width: 0;
+  flex: 1;
+}
+
 .item-nama {
   font-weight: 600;
   display: block;
   margin-bottom: 0.3rem;
+  overflow-wrap: anywhere;
 }
 
 .badge-group {
@@ -205,6 +223,7 @@
   display: flex;
   gap: 0.5rem;
   flex-shrink: 0;
+  flex-wrap: wrap;
 }
 
 .empty-state {
@@ -213,18 +232,46 @@
   padding: 1rem 0;
 }
 
-@media (max-width: 600px) {
+/* Tablet, ponsel, dan desktop 1280px pada zoom 200% (lebar efektif 640px) */
+@media (max-width: 768px) {
+  .app-container {
+    padding: 1rem 0.75rem 2.5rem;
+  }
+
+  .card {
+    padding: 1rem;
+  }
+
+  .header-arisan {
+    padding: 1.25rem 1rem;
+  }
+
   .stats-grid {
     grid-template-columns: 1fr;
   }
 
   .form-row,
+  .aksi-buttons,
   .item-peserta {
     flex-direction: column;
     align-items: stretch;
   }
 
+  .form-row .btn,
+  .aksi-buttons .btn {
+    width: 100%;
+  }
+
+  .item-peserta {
+    padding: 0.85rem;
+  }
+
   .item-actions {
-    justify-content: flex-end;
+    width: 100%;
+    justify-content: stretch;
+  }
+
+  .item-actions .btn {
+    flex: 1 1 130px;
   }
 }
