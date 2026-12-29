@@ -106,9 +106,8 @@ simple-arisan/
 
 ## Anggota Kelompok & Pembagian Kerja
 
-- **Muhammad Jabbar Azkiya** — Setup Vite, `App.jsx`, integrasi API `GET` & `POST`, deploy Vercel
-- **[Nama Anggota 2]** — `HeaderArisan.jsx`, `FormPeserta.jsx`, validasi form & state pengiriman
-- **[Nama Anggota 3]** — `DaftarPeserta.jsx`, `ItemPeserta.jsx`, `StatusState.jsx`, CSS responsif, dan `README.md`
+- **Muhammad Jabbar Azkiya** — Setup Vite, `App.jsx`, integrasi API `GET`, `POST`, deploy Vercel, `StatusState.jsx`, CSS responsif, dan `README.md`
+- **ADITYA BAYU CHRISTIANSYAH** — `HeaderArisan.jsx`, `FormPeserta.jsx`, validasi form, state pengiriman, `DaftarPeserta.jsx`, & `ItemPeserta.jsx`, 
 
 ## Keterbatasan & Rencana Pengembangan (UAS)
 
