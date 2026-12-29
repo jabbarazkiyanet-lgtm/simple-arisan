@@ -1,7 +1,7 @@
 .app-container {
-  max-width: 720px;
+  max-width: 840px;
   margin: 0 auto;
-  padding: 2rem 1rem 3rem;
+  padding: 2rem 1.25rem 3rem;
 }
 
 .card {
@@ -34,7 +34,7 @@
 
 .stats-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 0.75rem;
 }
 
@@ -42,6 +42,7 @@
   background: rgba(255, 255, 255, 0.14);
   padding: 0.85rem;
   border-radius: 10px;
+  min-width: 0;
 }
 
 .stat-label {
@@ -53,6 +54,7 @@
 .stat-value {
   font-size: 1.15rem;
   font-weight: 700;
+  overflow-wrap: anywhere;
 }
 
 .pemenang-banner {
@@ -62,6 +64,7 @@
   padding: 0.75rem 1rem;
   border-radius: 10px;
   font-weight: 600;
+  overflow-wrap: anywhere;
 }
 
 /* Form Tambah Peserta */
@@ -78,10 +81,13 @@
 
 .input-nama {
   flex: 1;
+  min-width: 0;
+  width: 100%;
+  min-height: 44px;
   padding: 0.65rem 0.85rem;
   border: 1px solid #d1d5db;
   border-radius: 8px;
-  font-size: 0.95rem;
+  font-size: 1rem;
 }
 
 .input-nama:focus {
@@ -94,6 +100,13 @@
   color: #b91c1c;
   font-size: 0.85rem;
   margin-top: 0.5rem;
+}
+
+.success-text {
+  color: #065f46;
+  font-size: 0.85rem;
+  margin-top: 0.5rem;
+  font-weight: 600;
 }
 
 /* Tombol Aksi */
@@ -110,17 +123,28 @@
 }
 
 .btn {
-  padding: 0.6rem 1rem;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0.65rem 1rem;
   border-radius: 8px;
   border: none;
   font-size: 0.9rem;
   font-weight: 600;
   cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
   transition: opacity 0.15s ease;
 }
 
-.btn:hover {
+.btn:hover:not(:disabled) {
   opacity: 0.9;
+}
+
+.btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
 }
 
 .btn-primary {
@@ -142,6 +166,57 @@
 .btn-danger {
   background: #fee2e2;
   color: #b91c1c;
+}
+
+/* Status State (loading / empty / error) */
+.status-state {
+  text-align: center;
+  padding: 2rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.status-title {
+  font-size: 1.15rem;
+}
+
+.status-pesan {
+  color: #4b5563;
+  max-width: 460px;
+  overflow-wrap: anywhere;
+}
+
+.status-error {
+  border: 1px solid #fecaca;
+  background: #fef2f2;
+}
+
+.status-error .status-title,
+.status-error .status-pesan {
+  color: #991b1b;
+}
+
+.spinner {
+  width: 36px;
+  height: 36px;
+  border: 4px solid #e5e7eb;
+  border-top-color: #0f766e;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation: none;
+  }
 }
 
 /* Daftar Peserta */
@@ -167,10 +242,16 @@
   border-radius: 10px;
 }
 
+.item-info {
+  min-width: 0;
+  flex: 1;
+}
+
 .item-nama {
   font-weight: 600;
   display: block;
   margin-bottom: 0.3rem;
+  overflow-wrap: anywhere;
 }
 
 .badge-group {
@@ -205,6 +286,7 @@
   display: flex;
   gap: 0.5rem;
   flex-shrink: 0;
+  flex-wrap: wrap;
 }
 
 .empty-state {
@@ -213,18 +295,46 @@
   padding: 1rem 0;
 }
 
-@media (max-width: 600px) {
+/* Responsif: 360px, 768px, dan desktop 1280px zoom 200% (lebar efektif 640px) */
+@media (max-width: 768px) {
+  .app-container {
+    padding: 1rem 0.75rem 2.5rem;
+  }
+
+  .card {
+    padding: 1rem;
+  }
+
+  .header-arisan {
+    padding: 1.25rem 1rem;
+  }
+
   .stats-grid {
     grid-template-columns: 1fr;
   }
 
   .form-row,
+  .aksi-buttons,
   .item-peserta {
     flex-direction: column;
     align-items: stretch;
   }
 
+  .form-row .btn,
+  .aksi-buttons .btn {
+    width: 100%;
+  }
+
+  .item-peserta {
+    padding: 0.85rem;
+  }
+
   .item-actions {
-    justify-content: flex-end;
+    width: 100%;
+    justify-content: stretch;
+  }
+
+  .item-actions .btn {
+    flex: 1 1 130px;
   }
 }

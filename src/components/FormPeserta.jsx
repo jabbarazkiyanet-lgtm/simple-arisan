@@ -1,10 +1,10 @@
 import { useState } from 'react';
 
-function FormPeserta({ onTambahPeserta }) {
+function FormPeserta({ onTambahPeserta, sedangKirim }) {
   const [nama, setNama] = useState('');
   const [error, setError] = useState('');
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
     const namaBersih = nama.trim();
 
@@ -13,14 +13,14 @@ function FormPeserta({ onTambahPeserta }) {
       return;
     }
 
-    const berhasil = onTambahPeserta(namaBersih);
-    if (!berhasil) {
-      setError('Nama peserta sudah terdaftar.');
+    setError('');
+    const hasil = await onTambahPeserta(namaBersih);
+    if (!hasil.ok) {
+      setError(hasil.message || 'Gagal menambahkan peserta.');
       return;
     }
 
     setNama('');
-    setError('');
   };
 
   return (
@@ -33,6 +33,7 @@ function FormPeserta({ onTambahPeserta }) {
           id="input-nama"
           type="text"
           value={nama}
+          disabled={sedangKirim}
           onChange={(e) => {
             setNama(e.target.value);
             if (error) setError('');
@@ -40,11 +41,19 @@ function FormPeserta({ onTambahPeserta }) {
           placeholder="Contoh: Rina Marlina"
           className="input-nama"
         />
-        <button type="submit" className="btn btn-primary">
-          + Tambah
+        <button
+          type="submit"
+          className="btn btn-primary"
+          disabled={sedangKirim}
+        >
+          {sedangKirim ? 'Menyimpan...' : '+ Tambah'}
         </button>
       </div>
-      {error && <p className="error-text">{error}</p>}
+      {error && (
+        <p className="error-text" role="alert">
+          {error}
+        </p>
+      )}
     </form>
   );
 }
